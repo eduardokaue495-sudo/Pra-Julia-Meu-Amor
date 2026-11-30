@@ -1,0 +1,1554 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100c18">
+<title>Julia — Três meses, infinitos sentimentos</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --bg: #100c18;
+    --pink: #f5b5ce;
+    --gold: #e8cfaa;
+    --white: #fff7fa;
+    --muted: #cbb9d1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#sky {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+}
+
+h1, h2, h3 {
+    font-weight: normal;
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+}
+
+.eyebrow {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 10px;
+    line-height: 2;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 28px;
+    border: 1px solid #f5b5ce66;
+    border-radius: 50px;
+    background: linear-gradient(120deg,#955578,#61466f);
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    transition: .4s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px #f5b5ce44;
+}
+
+/* ENTRADA CINEMATOGRÁFICA */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: radial-gradient(ellipse,#382138,#100c18 75%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+    transition: opacity 1.5s, visibility 1.5s;
+}
+
+#intro.closed {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#intro h1 {
+    font-size: clamp(75px,17vw,140px);
+    color: var(--pink);
+    margin: 20px 0;
+    animation: appear 2s ease;
+}
+
+#intro p {
+    color: var(--muted);
+    max-width: 350px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.envelope {
+    width: 210px;
+    height: 140px;
+    border: none;
+    border-radius: 7px;
+    background: #e8b7cb;
+    position: relative;
+    margin: 40px 0;
+    box-shadow: 0 0 70px #f5b5ce33;
+    animation: float 4s ease-in-out infinite;
+}
+
+.envelope::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #c88ba8;
+    clip-path: polygon(0 0,100% 0,50% 65%);
+}
+
+.envelope::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #f8dce6;
+    clip-path: polygon(0 0,50% 65%,100% 0,100% 100%,0 100%);
+}
+
+.seal {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #a64f75;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* NAVEGAÇÃO */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 6%;
+    background: #100c18d9;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+    font-size: 30px;
+    color: var(--pink);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 11px;
+    margin-left: 12px;
+}
+
+/* CAPA */
+
+.hero {
+    min-height: 95svh;
+    position: relative;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 80px 20px;
+    background: radial-gradient(ellipse,#48273e55,transparent 65%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+.hero h1 {
+    font-size: clamp(100px,24vw,210px);
+    color: #ffdae8;
+    text-shadow: 0 0 65px #f5b5ce44;
+    line-height: 1.2;
+}
+
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px,5vw,42px);
+    margin-bottom: 25px;
+}
+
+.hero p {
+    max-width: 520px;
+    margin: auto;
+    font-size: 13px;
+    line-height: 2.2;
+    color: var(--muted);
+}
+
+.date {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid #e8cfaa44;
+    border-radius: 50px;
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin: 30px 0;
+}
+
+.hero-lily {
+    position: absolute;
+    bottom: -30px;
+    width: clamp(150px,30vw,380px);
+    opacity: .65;
+    animation: sway 6s ease-in-out infinite;
+    transform-origin: bottom;
+}
+
+.hero-lily.left {
+    left: -30px;
+}
+
+.hero-lily.right {
+    right: -30px;
+    animation-delay: -3s;
+}
+
+@keyframes sway {
+    0%,100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.flower {
+    width: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 20px #f5b5ce22);
+}
+
+/* SEÇÕES */
+
+.content {
+    max-width: 1000px;
+    padding: 85px 6%;
+    margin: auto;
+    text-align: center;
+    scroll-margin-top: 70px;
+}
+
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px,10vw,80px);
+    color: var(--pink);
+    margin: 15px 0;
+}
+
+.description {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: linear-gradient(135deg,#ffffff0c,#ffffff04);
+    border: 1px solid #ffffff18;
+    border-radius: 28px;
+    padding: clamp(22px,5vw,45px);
+    box-shadow: 0 20px 60px #0003;
+}
+
+.divider {
+    color: var(--gold);
+    text-align: center;
+    letter-spacing: 15px;
+    opacity: .6;
+}
+
+/* CONTADOR */
+
+.counter {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+}
+
+.counter div {
+    padding: 25px 5px;
+    background: #ffffff06;
+    border: 1px solid #ffffff12;
+    border-radius: 18px;
+}
+
+.counter strong {
+    display: block;
+    font-family: 'Playfair Display',serif;
+    font-size: clamp(30px,6vw,50px);
+    color: var(--pink);
+}
+
+.counter span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+/* LINHA DO TEMPO */
+
+.timeline {
+    border-left: 1px solid #e8cfaa55;
+    padding-left: 25px;
+    text-align: left;
+    max-width: 650px;
+    margin: auto;
+}
+
+.chapter {
+    position: relative;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #ffffff15;
+    border-radius: 20px;
+    background: #ffffff05;
+}
+
+.chapter::before {
+    content: '✦';
+    position: absolute;
+    left: -34px;
+    top: 25px;
+    background: var(--bg);
+    color: var(--gold);
+}
+
+.chapter small {
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+.chapter h3 {
+    font-family: 'Playfair Display',serif;
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.chapter p {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--muted);
+}
+
+/* CONSTELAÇÃO */
+
+.constellation {
+    height: 360px;
+    position: relative;
+    border: 1px solid #ffffff18;
+    border-radius: 25px;
+    background: radial-gradient(ellipse,#38234288,#100c18);
+    overflow: hidden;
+}
+
+.star-button {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    transform: translate(-50%,-50%);
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #e8cfaa;
+    font-size: 30px;
+    text-shadow: 0 0 20px #fff2bf;
+    animation: twinkle 2s infinite alternate;
+}
+
+.star-button.active {
+    color: #ffb9d5;
+    text-shadow: 0 0 25px #ff8ab9;
+}
+
+@keyframes twinkle {
+    from { opacity: .5; }
+    to { opacity: 1; }
+}
+
+#starMessage {
+    min-height: 110px;
+    padding: 25px;
+    margin-top: 20px;
+    background: #ffffff06;
+    border-radius: 18px;
+    font-family: 'Playfair Display',serif;
+    font-size: 21px;
+    line-height: 1.7;
+    color: var(--pink);
+}
+
+/* CARTA */
+
+.letter {
+    text-align: left;
+    background: radial-gradient(
+        ellipse at top right,#f5b5ce15,transparent 60%
+    ),#ffffff05;
+}
+
+.letter h3 {
+    font-family: 'Great Vibes',cursive;
+    font-size: 48px;
+    color: var(--pink);
+    margin-bottom: 30px;
+}
+
+.letter p {
+    font-size: 14px;
+    line-height: 2.2;
+    color: #efdfeb;
+    margin-bottom: 24px;
+}
+
+.signature {
+    font-family: 'Great Vibes',cursive;
+    color: var(--pink) !important;
+    font-size: 35px !important;
+    text-align: right;
+}
+
+/* JARDIM */
+
+.garden {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+}
+
+.lily-button {
+    padding: 20px 8px;
+    background: #ffffff05;
+    border: 1px solid #ffffff15;
+    border-radius: 22px;
+    color: var(--pink);
+    transition: .5s;
+}
+
+.lily-button svg {
+    height: 190px;
+    transition: transform .8s,filter .8s;
+    transform: scale(.8);
+    filter: brightness(.7);
+}
+
+.lily-button.bloomed svg {
+    transform: scale(1);
+    filter: drop-shadow(0 0 20px #ffb9d555);
+}
+
+.lily-button.bloomed {
+    background: #f5b5ce12;
+    border-color: #f5b5ce66;
+}
+
+.lily-button span {
+    display: block;
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+#flowerMessage {
+    min-height: 110px;
+    margin-top: 25px;
+    padding: 25px;
+    background: #ffffff06;
+    border-radius: 18px;
+    font-family: 'Playfair Display',serif;
+    color: var(--pink);
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.progress {
+    height: 5px;
+    margin: 25px 0 12px;
+    border-radius: 20px;
+    background: #ffffff15;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#b67599,#f5b5ce,#e8cfaa);
+    transition: width .5s;
+}
+
+/* MENSAGENS */
+
+.reason {
+    min-height: 150px;
+    display: grid;
+    place-items: center;
+    font-family: 'Playfair Display',serif;
+    font-size: clamp(22px,5vw,32px);
+    line-height: 1.7;
+    color: var(--pink);
+}
+
+#reasonNumber {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+/* FINAL */
+
+.final {
+    min-height: 90svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 25px;
+    text-align: center;
+    background: radial-gradient(ellipse,#59334a44,transparent 70%);
+}
+
+.final h2 {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(60px,13vw,110px);
+    color: var(--pink);
+    text-shadow: 0 0 35px #f5b5ce44;
+    margin: 20px 0;
+}
+
+.final p {
+    max-width: 500px;
+    font-size: 14px;
+    line-height: 2.2;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.final-flower {
+    width: 180px;
+    animation: float 4s infinite;
+}
+
+dialog {
+    margin: auto;
+    width: min(90%,520px);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: linear-gradient(145deg,#42283f,#1b1425);
+    color: var(--white);
+    border: 1px solid #f5b5ce55;
+    border-radius: 30px;
+    padding: 40px 25px;
+    text-align: center;
+}
+
+dialog::backdrop {
+    background: #09060de8;
+    backdrop-filter: blur(12px);
+}
+
+dialog h2 {
+    font-family: 'Great Vibes',cursive;
+    font-size: 55px;
+    color: var(--pink);
+    margin-bottom: 25px;
+}
+
+dialog p {
+    color: #ecdce9;
+    font-size: 14px;
+    line-height: 2.2;
+    margin-bottom: 25px;
+}
+
+.heart {
+    position: fixed;
+    top: -40px;
+    z-index: 9999;
+    pointer-events: none;
+    color: var(--pink);
+    animation: fall 5s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #ffffff12;
+    font-size: 11px;
+    line-height: 2.3;
+    color: var(--muted);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 1s,transform 1s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:600px) {
+    nav a {
+        font-size: 10px;
+        margin-left: 7px;
+    }
+
+    .counter {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .garden {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .lily-button svg {
+        height: 140px;
+    }
+
+    .hero-lily {
+        opacity: .35;
+    }
+
+    .content {
+        padding: 65px 5%;
+    }
+
+    .constellation {
+        height: 310px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LÍRIO DESENHADO EM SVG -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+
+    <linearGradient id="petalColor">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="50%" stop-color="#fff1f7"/>
+        <stop offset="100%" stop-color="#d78eaf"/>
+    </linearGradient>
+
+    <linearGradient id="leafColor">
+        <stop offset="0%" stop-color="#31533d"/>
+        <stop offset="100%" stop-color="#93b083"/>
+    </linearGradient>
+
+    <path id="petal"
+        d="M100 100 C55 72 70 24 100 5 C130 24 145 72 100 100Z"
+        fill="url(#petalColor)"
+        stroke="#edbad0"
+        stroke-width=".8"/>
+
+    <symbol id="lily" viewBox="0 0 200 310">
+
+        <path d="M100 305 Q120 220 100 100"
+            fill="none" stroke="#70916d"
+            stroke-width="5"/>
+
+        <path d="M108 245 Q20 170 15 210 Q65 260 108 245"
+            fill="url(#leafColor)"/>
+
+        <path d="M108 205 Q180 140 190 175 Q155 225 108 205"
+            fill="url(#leafColor)"/>
+
+        <use href="#petal"/>
+        <use href="#petal" transform="rotate(60 100 100)"/>
+        <use href="#petal" transform="rotate(120 100 100)"/>
+        <use href="#petal" transform="rotate(180 100 100)"/>
+        <use href="#petal" transform="rotate(240 100 100)"/>
+        <use href="#petal" transform="rotate(300 100 100)"/>
+
+        <circle cx="100" cy="100" r="12" fill="#e7d3a0"/>
+
+        <g stroke="#b49c65" stroke-width="2">
+            <path d="M100 100 L80 65"/>
+            <path d="M100 100 L120 65"/>
+            <path d="M100 100 L135 95"/>
+            <path d="M100 100 L65 95"/>
+            <path d="M100 100 L115 130"/>
+            <path d="M100 100 L85 130"/>
+        </g>
+
+        <g fill="#a66e42">
+            <ellipse cx="80" cy="65" rx="4" ry="7"/>
+            <ellipse cx="120" cy="65" rx="4" ry="7"/>
+            <ellipse cx="135" cy="95" rx="4" ry="7"/>
+            <ellipse cx="65" cy="95" rx="4" ry="7"/>
+            <ellipse cx="115" cy="130" rx="4" ry="7"/>
+            <ellipse cx="85" cy="130" rx="4" ry="7"/>
+        </g>
+
+    </symbol>
+
+</defs>
+</svg>
+
+<canvas id="sky"></canvas>
+
+<!-- ENTRADA -->
+
+<div id="intro">
+
+    <div class="eyebrow">Uma surpresa para alguém especial</div>
+
+    <h1 class="script">Julia</h1>
+
+    <p>
+        Antes de abrir este presente,
+        reserve um momento e aproveite cada detalhe.
+    </p>
+
+    <button class="envelope" id="openGift"
+        aria-label="Abrir presente">
+        <span class="seal">♡</span>
+    </button>
+
+    <p>Três meses de uma história que merece ser celebrada.</p>
+
+    <p style="color:#f5b5ce;margin-top:12px">
+        Toque no envelope.
+    </p>
+
+</div>
+
+<main>
+
+<nav>
+    <div class="logo script">Julia ♡</div>
+    <div>
+        <a href="#inicio">Início</a>
+        <a href="#carta">Carta</a>
+        <a href="#jardim">Jardim</a>
+    </div>
+</nav>
+
+<!-- CAPA -->
+
+<header class="hero" id="inicio">
+
+    <div class="hero-lily left">
+        <svg class="flower" viewBox="0 0 200 310">
+            <use href="#lily"/>
+        </svg>
+    </div>
+
+    <div class="hero-lily right">
+        <svg class="flower" viewBox="0 0 200 310">
+            <use href="#lily"/>
+        </svg>
+    </div>
+
+    <div class="hero-content">
+
+        <div class="eyebrow">Três meses de amor</div>
+
+        <h1 class="script">Julia</h1>
+
+        <h2>Entre lírios e estrelas.</h2>
+
+        <p>
+            Se eu pudesse transformar todo o carinho
+            que sinto por você em um lugar,
+            talvez ele fosse exatamente assim:
+            um jardim cheio das suas flores favoritas,
+            iluminado pelas estrelas.
+        </p>
+
+        <div class="date">01 • 12 • 2026</div>
+
+        <br>
+
+        <a class="btn" href="#tempo">
+            Venha conhecer nosso universo ♡
+        </a>
+
+    </div>
+
+</header>
+
+<div class="divider">✦ ♡ ✦</div>
+
+<!-- CONTADOR -->
+
+<section class="content reveal" id="tempo">
+
+    <div class="eyebrow">Desde o nosso primeiro capítulo</div>
+
+    <h2 class="title">O tempo de nós dois</h2>
+
+    <p class="description">
+        Cada dia trouxe uma nova oportunidade
+        de construir lembranças juntos.
+    </p>
+
+    <div class="card">
+
+        <div class="counter">
+            <div><strong id="days">00</strong><span>Dias</span></div>
+            <div><strong id="hours">00</strong><span>Horas</span></div>
+            <div><strong id="minutes">00</strong><span>Minutos</span></div>
+            <div><strong id="seconds">00</strong><span>Segundos</span></div>
+        </div>
+
+        <p class="description" style="margin:25px 0 0">
+            E ainda temos tantos momentos para viver.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- HISTÓRIA -->
+
+<section class="content reveal">
+
+    <div class="eyebrow">Nossa história em capítulos</div>
+
+    <h2 class="title">Tudo começou assim...</h2>
+
+    <div class="timeline">
+
+        <div class="chapter">
+            <small>01 DE SETEMBRO</small>
+            <h3>O começo de nós</h3>
+            <p>
+                O primeiro capítulo de uma história
+                que se tornaria muito especial para mim.
+            </p>
+        </div>
+
+        <div class="chapter">
+            <small>01 DE OUTUBRO</small>
+            <h3>Nosso primeiro mês</h3>
+            <p>
+                Um mês de descobertas, conversas,
+                carinho e novas lembranças.
+            </p>
+        </div>
+
+        <div class="chapter">
+            <small>01 DE NOVEMBRO</small>
+            <h3>Dois meses de namoro</h3>
+            <p>
+                Mais um capítulo, mais motivos
+                para agradecer pelos nossos momentos.
+            </p>
+        </div>
+
+        <div class="chapter">
+            <small>01 DE DEZEMBRO</small>
+            <h3>Três meses de nós</h3>
+            <p>
+                E aqui estamos, comemorando mais
+                um capítulo com um jardim inteiro
+                feito especialmente para você.
+            </p>
+        </div>
+
+        <div class="chapter">
+            <small>O FUTURO</small>
+            <h3>Páginas em branco...</h3>
+            <p>
+                Para todas as histórias que ainda
+                teremos a oportunidade de escrever.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<div class="divider">✦ ♡ ✦</div>
+
+<!-- ESTRELAS INTERATIVAS -->
+
+<section class="content reveal">
+
+    <div class="eyebrow">Um céu feito para você</div>
+
+    <h2 class="title">Nossa constelação</h2>
+
+    <p class="description">
+        Toque nas estrelas. Cada uma guarda
+        uma pequena mensagem para você.
+    </p>
+
+    <div class="constellation" id="constellation"></div>
+
+    <div id="starMessage" aria-live="polite">
+        Existem mensagens esperando por você entre as estrelas.
+    </div>
+
+</section>
+
+<!-- CARTA -->
+
+<section class="content reveal" id="carta">
+
+    <div class="eyebrow">O que eu queria te dizer</div>
+
+    <h2 class="title">Leia com carinho...</h2>
+
+    <div class="card letter">
+
+        <h3>Minha princesa,</h3>
+
+        <p>
+            Hoje completamos três meses de namoro,
+            e eu fiquei pensando em como poderia
+            tornar esse dia um pouquinho mais especial.
+        </p>
+
+        <p>
+            Talvez eu não consiga te entregar um buquê
+            de lírios pessoalmente neste momento,
+            mas posso criar um jardim inteiro para você.
+            Um lugar que carrega um pouco do carinho
+            que sinto e da felicidade que encontro
+            nos momentos que compartilhamos.
+        </p>
+
+        <p>
+            Julia, eu amo nossas conversas,
+            nossas brincadeiras e aqueles momentos
+            em que um assunto completamente aleatório
+            acaba tornando o dia mais divertido.
+            São coisas pequenas, mas que significam
+            muito para mim.
+        </p>
+
+        <p>
+            Também quero que você se lembre de cuidar
+            de si mesma. Você não precisa carregar
+            os problemas de todo mundo.
+            Seu descanso, seus sentimentos,
+            seus sonhos e sua felicidade também importam.
+        </p>
+
+        <p>
+            Quero ser alguém que respeita suas escolhas,
+            que comemora suas conquistas,
+            que escuta seus sentimentos
+            e que aprende com você.
+            Quero que a nossa história seja construída
+            com confiança, compreensão e carinho.
+        </p>
+
+        <p>
+            Não prometo uma história sem dificuldades,
+            mas quero continuar aprendendo a conversar,
+            compreender e cuidar daquilo que construímos.
+        </p>
+
+        <p>
+            Obrigado por esses três meses.
+            Por cada conversa, cada risada
+            e cada lembrança que guardamos até aqui.
+        </p>
+
+        <p>
+            E quando você olhar para um lírio,
+            espero que possa lembrar deste pequeno
+            presente e do carinho com que ele foi feito.
+        </p>
+
+        <p>
+            Feliz três meses de namoro, minha Julia.
+            Eu te amo muito.
+        </p>
+
+        <p class="signature">
+            Com todo meu amor. ♡
+        </p>
+
+    </div>
+
+</section>
+
+<!-- JARDIM INTERATIVO -->
+
+<section class="content reveal" id="jardim">
+
+    <div class="eyebrow">As suas flores favoritas</div>
+
+    <h2 class="title">O jardim da Julia</h2>
+
+    <p class="description">
+        Faça cada lírio florescer tocando nele.
+        Há uma mensagem diferente em cada flor.
+    </p>
+
+    <div class="garden" id="garden"></div>
+
+    <div id="flowerMessage" aria-live="polite">
+        Seu jardim está esperando por você.
+    </div>
+
+    <div class="progress">
+        <div id="progressBar"></div>
+    </div>
+
+    <p id="gardenCount"
+        style="font-size:11px;color:#cbb9d1">
+        0 de 9 lírios descobertos
+    </p>
+
+</section>
+
+<!-- MOTIVOS -->
+
+<section class="content reveal">
+
+    <div class="eyebrow">Pequenos detalhes que importam</div>
+
+    <h2 class="title">Motivos para te amar</h2>
+
+    <p class="description">
+        Algumas das coisas que tornam você tão especial.
+    </p>
+
+    <div class="card">
+
+        <div id="reasonNumber">01 / 30</div>
+
+        <div class="reason" id="reasonText">
+            Seu jeito único de ser.
+        </div>
+
+        <button class="btn" id="nextReason">
+            Descobrir outro motivo ♡
+        </button>
+
+    </div>
+
+</section>
+
+<div class="divider">✦ ♡ ✦</div>
+
+<!-- FINAL -->
+
+<section class="final reveal">
+
+    <div class="final-flower">
+        <svg class="flower" viewBox="0 0 200 310">
+            <use href="#lily"/>
+        </svg>
+    </div>
+
+    <div class="eyebrow">Para a minha menina que ama lírios</div>
+
+    <h2>Eu te amo, Julia.</h2>
+
+    <p>
+        Que nossa história continue florescendo.
+        Que possamos compartilhar muitos momentos felizes,
+        realizar nossos sonhos e guardar novas lembranças.
+    </p>
+
+    <button class="btn" id="finalSurprise">
+        Ainda tenho algo para te dizer...
+    </button>
+
+</section>
+
+<footer>
+    Feito especialmente para Julia.
+    <br>
+    Três meses de namoro • 01/12/2026
+    <br>
+    Entre lírios, estrelas e sentimentos.
+    <br>
+    ♡
+</footer>
+
+</main>
+
+<!-- ÚLTIMA SURPRESA -->
+
+<dialog id="finalDialog">
+
+    <div style="font-size:45px;color:#f5b5ce">♡</div>
+
+    <h2>Meu amor...</h2>
+
+    <p>
+        Você chegou ao final deste pequeno universo,
+        mas ainda existem muitas páginas em branco
+        na nossa história.
+    </p>
+
+    <p>
+        Espero que cada detalhe deste presente
+        tenha conseguido transmitir um pouco
+        do carinho que sinto por você.
+    </p>
+
+    <p>
+        Que nunca faltem respeito, confiança,
+        conversas sinceras, risadas e motivos
+        para comemorarmos juntos.
+    </p>
+
+    <p style="color:#f5b5ce;font-size:17px">
+        Feliz três meses, minha princesa.
+        Eu te amo muito, Julia. 🤍
+    </p>
+
+    <button class="btn" id="closeFinal">
+        Guardar essa lembrança ♡
+    </button>
+
+</dialog>
+
+<script>
+
+// ======================================
+// DATA DO INÍCIO DO NAMORO
+// ======================================
+
+const inicioNamoro = new Date(2026, 8, 1, 0, 0, 0);
+
+const reducedMotion = matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+// ======================================
+// ABERTURA DO PRESENTE
+// ======================================
+
+document.body.style.overflow = "hidden";
+
+document.getElementById("openGift")
+    .addEventListener("click", () => {
+
+        document.getElementById("intro")
+            .classList.add("closed");
+
+        document.body.style.overflow = "";
+
+        window.scrollTo(0,0);
+
+        chuvaCoracoes(35);
+
+    });
+
+// ======================================
+// CONTADOR
+// ======================================
+
+function atualizarTempo() {
+
+    const tempo = Math.max(0,Date.now() - inicioNamoro.getTime());
+
+    const valores = {
+        days: Math.floor(tempo / 86400000),
+        hours: Math.floor(tempo / 3600000) % 24,
+        minutes: Math.floor(tempo / 60000) % 60,
+        seconds: Math.floor(tempo / 1000) % 60
+    };
+
+    Object.entries(valores).forEach(([id,valor]) => {
+        document.getElementById(id).textContent =
+            String(valor).padStart(2,"0");
+    });
+
+}
+
+atualizarTempo();
+setInterval(atualizarTempo,1000);
+
+// ======================================
+// CÉU ESTRELADO
+// ======================================
+
+const canvas = document.getElementById("sky");
+const ctx = canvas.getContext("2d");
+
+let estrelas = [];
+
+function resize() {
+
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+
+    estrelas = Array.from({length:120}, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 1.8 + .3,
+        phase: Math.random() * Math.PI * 2
+    }));
+
+    if (reducedMotion) desenharCeu(0);
+
+}
+
+function desenharCeu(time) {
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    estrelas.forEach(star => {
+
+        const alpha = .35 +
+            Math.sin(time * .001 + star.phase) * .25;
+
+        ctx.beginPath();
+        ctx.arc(star.x,star.y,star.size,0,Math.PI * 2);
+        ctx.fillStyle = `rgba(255,220,240,${alpha})`;
+        ctx.fill();
+
+    });
+
+    if (!reducedMotion) {
+        requestAnimationFrame(desenharCeu);
+    }
+
+}
+
+window.addEventListener("resize",resize);
+
+resize();
+
+if (!reducedMotion) {
+    requestAnimationFrame(desenharCeu);
+}
+
+// ======================================
+// CONSTELAÇÃO INTERATIVA
+// ======================================
+
+const starMessages = [
+    "Que você nunca se esqueça do quanto é especial.",
+    "Espero que seus sonhos encontrem espaço para florescer.",
+    "Obrigado pelas conversas que tornam meus dias mais felizes.",
+    "Que você encontre carinho até nos dias mais difíceis.",
+    "Admiro a pessoa que você é.",
+    "Que possamos guardar muitas lembranças felizes.",
+    "Entre todas essas estrelas, esta foi feita para você."
+];
+
+const positions = [
+    [15,25],[38,15],[70,22],[85,50],
+    [62,75],[30,78],[47,45]
+];
+
+const constellation = document.getElementById("constellation");
+
+starMessages.forEach((message,index) => {
+
+    const star = document.createElement("button");
+
+    star.className = "star-button";
+    star.textContent = "✦";
+    star.style.left = positions[index][0] + "%";
+    star.style.top = positions[index][1] + "%";
+    star.style.animationDelay = index * .3 + "s";
+
+    star.setAttribute("aria-label","Estrela " + (index + 1));
+
+    star.addEventListener("click", () => {
+
+        star.classList.add("active");
+
+        document.getElementById("starMessage")
+            .textContent = message;
+
+    });
+
+    constellation.appendChild(star);
+
+});
+
+// ======================================
+// JARDIM DE LÍRIOS
+// ======================================
+
+const flores = [
+    ["Carinho","Você merece receber todo o carinho que oferece."],
+    ["Felicidade","Que nunca faltem motivos para você sorrir."],
+    ["Admiração","Admiro sua personalidade e seu jeito único."],
+    ["Confiança","Que sempre possamos conversar com sinceridade."],
+    ["Sonhos","Quero ver você conquistando seus próprios sonhos."],
+    ["Cuidado","Lembre-se de reservar tempo para cuidar de si."],
+    ["Lembranças","Obrigado por cada momento que compartilhamos."],
+    ["Esperança","Que venham muitos dias felizes e novas descobertas."],
+    ["Amor","Este jardim inteiro foi feito especialmente para você, Julia."]
+];
+
+const descobertas = new Set();
+const garden = document.getElementById("garden");
+
+flores.forEach(([titulo,mensagem],index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "lily-button";
+
+    button.innerHTML = `
+        <svg class="flower" viewBox="0 0 200 310">
+            <use href="#lily"/>
+        </svg>
+        <span>Lírio do ${titulo}</span>
+    `;
+
+    button.addEventListener("click", () => {
+
+        button.classList.add("bloomed");
+        descobertas.add(index);
+
+        document.getElementById("flowerMessage")
+            .textContent = mensagem;
+
+        document.getElementById("progressBar")
+            .style.width =
+                descobertas.size / flores.length * 100 + "%";
+
+        document.getElementById("gardenCount")
+            .textContent =
+                descobertas.size + " de 9 lírios descobertos";
+
+        if (descobertas.size === flores.length) {
+
+            document.getElementById("gardenCount")
+                .textContent = "Seu jardim está completo! ♡";
+
+            chuvaCoracoes(20);
+
+        }
+
+    });
+
+    garden.appendChild(button);
+
+});
+
+// ======================================
+// 30 MOTIVOS
+// ======================================
+
+const motivos = [
+    "Seu jeito único de ser.",
+    "Nossas conversas aleatórias.",
+    "Seu carinho.",
+    "Seu senso de humor.",
+    "As risadas que compartilhamos.",
+    "Sua personalidade.",
+    "A maneira como você se importa.",
+    "Seus sonhos.",
+    "Sua criatividade.",
+    "Seu amor pelos lírios.",
+    "As pequenas coisas que me fazem lembrar de você.",
+    "Sua sinceridade.",
+    "Nossas brincadeiras.",
+    "Os momentos simples que compartilhamos.",
+    "Sua maneira de enxergar o mundo.",
+    "A oportunidade de aprender com você.",
+    "As histórias que você me conta.",
+    "As nossas lembranças.",
+    "Seu entusiasmo pelas coisas que ama.",
+    "Sua gentileza.",
+    "As nossas descobertas.",
+    "Sua individualidade.",
+    "Os assuntos que inventamos para conversar.",
+    "A felicidade de comemorar suas conquistas.",
+    "O carinho das nossas mensagens.",
+    "A oportunidade de conhecer você melhor.",
+    "Cada novo capítulo da nossa história.",
+    "Os planos que podemos construir juntos.",
+    "Tudo aquilo que faz de você uma pessoa única.",
+    "Porque você é você, Julia."
+];
+
+let motivoAtual = 0;
+
+document.getElementById("nextReason")
+    .addEventListener("click", () => {
+
+        motivoAtual = (motivoAtual + 1) % motivos.length;
+
+        document.getElementById("reasonText")
+            .textContent = motivos[motivoAtual];
+
+        document.getElementById("reasonNumber")
+            .textContent =
+                String(motivoAtual + 1).padStart(2,"0") +
+                " / " + motivos.length;
+
+    });
+
+// ======================================
+// CHUVA DE CORAÇÕES
+// ======================================
+
+function chuvaCoracoes(quantidade) {
+
+    if (reducedMotion) return;
+
+    for (let i = 0; i < quantidade; i++) {
+
+        const heart = document.createElement("span");
+
+        heart.className = "heart";
+        heart.textContent = Math.random() > .5 ? "♡" : "♥";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.fontSize = 12 + Math.random() * 25 + "px";
+        heart.style.animationDelay = Math.random() * 2 + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(),7500);
+
+    }
+
+}
+
+// ======================================
+// SURPRESA FINAL
+// ======================================
+
+const finalDialog = document.getElementById("finalDialog");
+
+document.getElementById("finalSurprise")
+    .addEventListener("click", () => {
+
+        finalDialog.showModal();
+        chuvaCoracoes(60);
+
+    });
+
+document.getElementById("closeFinal")
+    .addEventListener("click", () => {
+        finalDialog.close();
+    });
+
+// ======================================
+// ANIMAÇÕES DE ROLAGEM
+// ======================================
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    },{threshold:.08});
+
+    document.querySelectorAll(".reveal")
+        .forEach(el => observer.observe(el));
+
+} else {
+
+    document.querySelectorAll(".reveal")
+        .forEach(el => el.classList.add("visible"));
+
+}
+
+</script>
+
+</body>
+</html>
